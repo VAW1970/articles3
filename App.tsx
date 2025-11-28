@@ -102,7 +102,14 @@ const App: React.FC = () => {
     setAppState(AppState.PROCESSING);
 
     try {
-        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+        // Access API Key exclusively from process.env.API_KEY as per guidelines
+        const apiKey = process.env.API_KEY;
+        
+        if (!apiKey) {
+            throw new Error("API Key not found. Please check your .env file.");
+        }
+
+        const ai = new GoogleGenAI({ apiKey: apiKey });
         let streamResult;
 
         // 2. Initialize Chat Session if it doesn't exist (First turn)
