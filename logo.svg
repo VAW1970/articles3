@@ -1,0 +1,50 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad_blue" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <filter id="shadow_3d" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.4"/>
+    </filter>
+    <linearGradient id="grad_face" x1="256" y1="100" x2="256" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle with Gradient -->
+  <circle cx="256" cy="256" r="240" fill="url(#grad_blue)" filter="url(#shadow_3d)"/>
+  
+  <!-- Highlight / Reflection -->
+  <circle cx="150" cy="150" r="80" fill="white" fill-opacity="0.15"/>
+  
+  <!-- Stylized Sheep Head -->
+  <g transform="translate(0, 20)">
+      <!-- Head Shape -->
+      <path d="M256 140 
+               C 210 140, 180 180, 180 220 
+               C 180 280, 220 340, 256 360 
+               C 292 340, 332 280, 332 220 
+               C 332 180, 302 140, 256 140 Z" 
+            fill="url(#grad_face)" 
+            stroke="#1E293B" stroke-width="0"/>
+
+      <!-- Ears -->
+      <path d="M180 200 C 150 190, 130 220, 140 240 C 150 250, 180 230, 180 220" fill="#CBD5E1"/>
+      <path d="M332 200 C 362 190, 382 220, 372 240 C 362 250, 332 230, 332 220" fill="#CBD5E1"/>
+      
+      <!-- Wool Top -->
+      <circle cx="256" cy="130" r="35" fill="#E2E8F0"/>
+      <circle cx="225" cy="145" r="25" fill="#E2E8F0"/>
+      <circle cx="287" cy="145" r="25" fill="#E2E8F0"/>
+      
+      <!-- Eyes -->
+      <ellipse cx="230" cy="220" rx="8" ry="12" fill="#1E293B"/>
+      <ellipse cx="282" cy="220" rx="8" ry="12" fill="#1E293B"/>
+      
+      <!-- Nose/Mouth -->
+      <path d="M256 280 L 246 265 L 266 265 Z" fill="#94A3B8"/>
+      <path d="M256 280 L 256 300" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
