@@ -8,8 +8,6 @@ interface SidebarProps {
   serverFiles: string[];
   onServerFileSelect: (fileName: string) => void;
   onRemoveFile: () => void;
-  isThinkingEnabled: boolean;
-  onToggleThinking: () => void;
   temperature: number;
   onTemperatureChange: (temp: number) => void;
   isOpen: boolean;
@@ -22,8 +20,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   serverFiles,
   onServerFileSelect,
   onRemoveFile,
-  isThinkingEnabled,
-  onToggleThinking,
   temperature,
   onTemperatureChange,
   isOpen,
@@ -51,13 +47,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 {/* Glow effect behind the logo */}
                 <div className="absolute inset-0 bg-blue-500 blur-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-700 rounded-full"></div>
                 <img 
-                    src="/logo.png" 
+                    src="/logo.svg" 
                     alt="Taleh Logo" 
-                    className="w-32 h-32 object-contain relative z-10 drop-shadow-2xl hover:scale-105 transition-transform duration-300 rounded-full" 
+                    className="w-32 h-32 object-contain relative z-10 drop-shadow-2xl hover:scale-105 transition-transform duration-300" 
                 />
             </div>
             <h2 className="text-xl font-bold tracking-wide">Taleh</h2>
-            <p className="text-xs text-slate-400">Assistente Científico</p>
+            <p className="text-xs text-slate-400">Scientific Assistant</p>
         </div>
         
         {/* Mobile Close Button */}
@@ -93,21 +89,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <section className="space-y-4">
           <div className="flex items-center gap-2 mb-1 text-blue-300 font-semibold uppercase text-xs tracking-wider">
             <BrainCircuit size={14} /> Configuração do Modelo
-          </div>
-          
-          {/* Thinking Mode Toggle */}
-          <div className="bg-slate-900/50 p-3 rounded-lg border border-slate-700/50 flex items-center justify-between group hover:border-blue-500/30 transition-colors">
-              <div className="flex flex-col cursor-pointer" onClick={onToggleThinking}>
-                  <span className="text-sm text-slate-200 font-medium group-hover:text-blue-200 transition-colors">Modo Raciocínio</span>
-                  <span className="text-[10px] text-slate-500">Thinking Mode (2.5 Flash)</span>
-              </div>
-              <button
-                  onClick={onToggleThinking}
-                  className={`w-11 h-6 rounded-full relative transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${isThinkingEnabled ? 'bg-blue-600' : 'bg-slate-600'}`}
-                  aria-label="Toggle Thinking Mode"
-              >
-                  <div className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform duration-300 shadow-sm ${isThinkingEnabled ? 'translate-x-5' : 'translate-x-0'}`} />
-              </button>
           </div>
 
           {/* Temperature Slider */}

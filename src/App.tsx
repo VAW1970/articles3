@@ -14,7 +14,6 @@ const App: React.FC = () => {
   const [appState, setAppState] = useState<AppState>(AppState.IDLE);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const [currentQuestion, setCurrentQuestion] = useState<string>('');
-  const [isThinkingEnabled, setIsThinkingEnabled] = useState<boolean>(true);
   const [temperature, setTemperature] = useState<number>(0.2);
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   
@@ -28,13 +27,6 @@ const App: React.FC = () => {
     setChatHistory([]);
     chatSessionRef.current = null;
     setAppState(AppState.READY);
-  };
-
-  const handleToggleThinking = () => {
-    setIsThinkingEnabled(prev => !prev);
-    if (chatHistory.length > 0) {
-        resetChat();
-    }
   };
 
   const handleTemperatureChange = (temp: number) => {
@@ -125,11 +117,6 @@ const App: React.FC = () => {
                 systemInstruction: SYSTEM_INSTRUCTION,
                 temperature: temperature, // User defined temperature
             };
-
-            // Conditionally add Thinking Config
-            if (isThinkingEnabled) {
-                config.thinkingConfig = { thinkingBudget: 1024 };
-            }
 
             chatSessionRef.current = ai.chats.create({
                 model: 'gemini-2.5-flash',
@@ -223,8 +210,6 @@ const App: React.FC = () => {
         serverFiles={MOCK_SERVER_FILES}
         onServerFileSelect={handleServerFileSelect}
         onRemoveFile={handleRemoveFile}
-        isThinkingEnabled={isThinkingEnabled}
-        onToggleThinking={handleToggleThinking}
         temperature={temperature}
         onTemperatureChange={handleTemperatureChange}
         isOpen={isSidebarOpen}
