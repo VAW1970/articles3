@@ -51,13 +51,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 {/* Glow effect behind the logo */}
                 <div className="absolute inset-0 bg-blue-500 blur-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-700 rounded-full"></div>
                 <img 
-                    src="/logo.svg" 
+                    src="/logo.png" 
                     alt="Taleh Logo" 
-                    className="w-32 h-32 object-contain relative z-10 drop-shadow-2xl hover:scale-105 transition-transform duration-300" 
+                    className="w-32 h-32 object-contain relative z-10 drop-shadow-2xl hover:scale-105 transition-transform duration-300 rounded-full" 
                 />
             </div>
             <h2 className="text-xl font-bold tracking-wide">Taleh</h2>
-            <p className="text-xs text-slate-400">Scientific Assistant</p>
+            <p className="text-xs text-slate-400">Assistente Científico</p>
         </div>
         
         {/* Mobile Close Button */}
