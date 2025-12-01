@@ -102,11 +102,14 @@ const App: React.FC = () => {
     setAppState(AppState.PROCESSING);
 
     try {
-        // Access API Key exclusively from process.env.API_KEY as per guidelines
+        // Access API Key exclusively from process.env.API_KEY as per guidelines.
+        // The value is injected by vite.config.ts during build time.
         const apiKey = process.env.API_KEY;
         
+        // Detailed debug for deployment issues
         if (!apiKey) {
-            throw new Error("API Key not found. Please check your .env file.");
+            console.error("CRITICAL: API Key is missing in process.env.API_KEY");
+            throw new Error("API Key not configured. Please check Vercel Environment Variables (add VITE_API_KEY).");
         }
 
         const ai = new GoogleGenAI({ apiKey: apiKey });
@@ -193,8 +196,8 @@ const App: React.FC = () => {
         console.error("Gemini API Error:", error);
         let errorMessage = "Desculpe, ocorreu um erro ao processar sua solicitação.";
         
-        if (error instanceof Error && error.message.includes("API key")) {
-          errorMessage = "### Erro de Configuração\nAPI Key inválida ou ausente. Por favor, verifique as configurações.";
+        if (error instanceof Error && (error.message.includes("API Key") || error.message.includes("API_KEY"))) {
+          errorMessage = "### 🔒 Erro de Configuração\n\nNão foi possível encontrar a Chave de API (API Key).\n\n**Solução:** Verifique se a variável de ambiente `VITE_API_KEY` está configurada corretamente no painel da Vercel e faça um Redeploy.";
         } else if (error instanceof Error) {
              errorMessage = `Erro técnico: ${error.message}`;
         }
