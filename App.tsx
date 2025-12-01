@@ -103,7 +103,7 @@ const App: React.FC = () => {
 
     try {
         // Access API Key exclusively from process.env.API_KEY as per guidelines
-        const apiKey = process.env.GEMINI_API_KEY;
+        const apiKey = process.env.API_KEY;
         
         if (!apiKey) {
             throw new Error("API Key not found. Please check your .env file.");
