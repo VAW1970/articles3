@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    base: '/articles3/',
     plugins: [react()],
     define: {
       // 3. Inject the resolved key into the client-side code.
